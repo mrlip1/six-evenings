@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шесть вечеров. Онлайн-курс по звёздному небу</title>
+<meta name="description" content="Образец лендинга на 15 экранов: онлайн-курс по звёздному небу для начинающих.">
+<meta name="theme-color" content="#0a121c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230a121c%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%23f0c668%22/%3E%3C/svg%3E"><link rel="preload" href="fonts/oranienbaum-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="logo" href="#s1">Шесть вечеров</a>
+<nav><a href="#s5">Программа</a><a href="#s11">Календарь</a><a href="#s13">Цены</a><a href="#s14">Вопросы</a></nav>
+<span class="clock" aria-hidden="true"><b id="clock">21:00</b></span>
+<a class="btn sm" href="#s15">Записаться</a></header>
+
+<main>
+<section id="s1" class="hero" data-t="21:00">
+  <picture><source media="(max-width:700px)" srcset="img/hero-m.jpg"><img src="img/hero.jpg" alt="Млечный Путь над еловым лесом" fetchpriority="high"></picture>
+  <div class="in"><h1>Узнайте небо<br>над своим домом</h1>
+  <p class="lead">Онлайн-курс для тех, кто ни разу не находил даже Полярную звезду. Шесть уроков по 25 минут, и больше половины каждого вы проводите на улице.</p>
+  <p class="act"><a class="btn" href="#s15">Начать сегодня вечером</a><a class="ln" href="#s2">Посмотреть, что сейчас на небе</a></p></div>
+</section>
+
+<section id="s2" class="sky" data-t="21:40">
+  <div class="dome"><canvas id="dome" width="800" height="800" role="img" aria-label="Карта неба на выбранное время"></canvas></div>
+  <div class="side"><h2>Небо над вами в&nbsp;эту минуту</h2>
+  <p>Круг это весь небосвод, точка над головой в центре, горизонт по краю. Сдвиньте время и посмотрите, как всё поворачивается вокруг Полярной.</p>
+  <label class="row"><span>Город</span><select id="city"></select></label>
+  <label class="row"><span id="when">Сейчас</span><input type="range" id="shift" min="-360" max="840" step="5" value="0"></label>
+  <p id="see" class="see" aria-live="polite"></p></div>
+</section>
+
+<section id="s3" class="why" data-t="22:10">
+  <img src="img/reed.jpg" alt="Звёздное небо над зарослями тростника" loading="lazy">
+  <h2>Почему не&nbsp;выходит самому</h2>
+  <div class="three">
+   <p><b>Телефон слепит.</b> Глаза привыкают к темноте минут двадцать, а яркий экран с картой сбивает это за секунду.</p>
+   <p><b>Созвездия не похожи на свои имена.</b> Льва в созвездии Льва разглядит не каждый. Зато все сразу видят вопросительный знак.</p>
+   <p><b>Звёзд слишком много.</b> На первый вечер хватит семи. От них дорога ведёт ко всем остальным.</p></div>
+</section>
+
+<section id="s4" class="can" data-t="22:40">
+  <h2>Через шесть вечеров вы&nbsp;сможете</h2>
+  <ul><li>выйти во двор и за минуту найти север</li><li>узнать двенадцать созвездий зимы и весны</li><li>отличить планету от яркой звезды</li><li>сказать, во сколько сегодня взойдёт Луна</li><li>показать ребёнку соседнюю галактику</li></ul>
+</section>
+
+<section id="s5" class="prog" data-t="23:15">
+  <h2>Программа</h2>
+  <ol>
+   <li><canvas data-chart="uma"></canvas><h3>Север</h3><p>Ковш Большой Медведицы, Полярная и Малая Медведица. Учимся мерить небо кулаком.</p></li>
+   <li><canvas data-chart="cas"></canvas><h3>Через зенит</h3><p>Кассиопея, Персей, Возничий. Где проходит Млечный Путь и почему его не видно в городе.</p></li>
+   <li><canvas data-chart="ori"></canvas><h3>Зимний круг</h3><p>Орион показывает дорогу к шести ярким звёздам: от Сириуса до Капеллы.</p></li>
+   <li><i style="background-image:url(img/m2.jpg)"></i><h3>Луна</h3><p>Фазы, моря и кратеры. Лучшее время смотреть на неё вовсе не полнолуние.</p></li>
+   <li><i style="background-image:url(img/saturn.jpg);background-size:112%"></i><h3>Планеты</h3><p>Как отличить Марс от красной звезды и увидеть спутники Юпитера в бинокль.</p></li>
+   <li><i style="background-image:url(img/orion.jpg)"></i><h3>Далёкое</h3><p>Туманность Ориона, Плеяды и галактика Андромеды: всё видно с дачи в обычный бинокль.</p></li>
+  </ol>
+</section>
+
+<section id="s6" class="one" data-t="23:50">
+  <h2>Как проходит вечер</h2>
+  <div class="bar"><div style="--w:5"><b>5&nbsp;мин</b><h3>Дома, с видео</h3><p>Показываем, куда смотреть и что должно получиться.</p></div><div class="out" style="--w:15"><b>15&nbsp;мин</b><h3>На улице, с голосом в наушниках</h3><p>Экран погашен. Голос ведёт от звезды к звезде и делает паузы, чтобы вы успели найти. Если набежали облака, урок подождёт.</p></div><div style="--w:5"><b>5&nbsp;мин</b><h3>Снова дома</h3><p>Зарисовываете увиденное в дневник.</p></div></div>
+</section>
+
+<section id="s7" class="hop" data-t="00:20">
+  <div class="side"><h2>Попробуйте: от&nbsp;Ковша к&nbsp;Полярной</h2><p id="hopt"></p><p class="act"><button class="btn" id="hopb" type="button">Дальше</button></p></div>
+  <svg id="hop" viewBox="70 40 880 660" role="img" aria-label="Путь от Большой Медведицы к Полярной звезде"></svg>
+</section>
+
+<section id="s8" class="moon" data-t="01:00">
+  <canvas id="moon" width="760" height="760" role="img" aria-label="Луна в выбранный вечер"></canvas>
+  <div class="side"><h2 id="mname">Луна сегодня</h2><p id="mtext"></p>
+  <label class="row"><span id="mday">Сегодня</span><input type="range" id="mshift" min="0" max="29" value="0"></label>
+  <p>Кратеры лучше всего видны не в полнолуние, а вдоль границы света и тени: там у гор длинные тени.</p></div>
+</section>
+
+<section id="s9" class="red" data-t="01:40">
+  <div><h2>Красный свет не&nbsp;мешает видеть звёзды</h2><p>Поэтому у курса есть ночной режим: страница, карта и дневник становятся красными, и глазам не нужно привыкать заново. Включите и проверьте.</p>
+  <p class="act"><button id="redb" class="lamp" type="button" aria-pressed="false"><span></span>Включить красный фонарь</button></p></div>
+</section>
+
+<section id="s10" class="pack" data-t="02:30">
+  <h2>Что взять с&nbsp;собой</h2>
+  <div class="two"><div><h3>Нужно</h3><ul><li>тёплые носки и ещё одни тёплые носки</li><li>наушники</li><li>место, где фонарь не светит в глаза</li></ul></div>
+  <div><h3>Пригодится</h3><ul><li>коврик или шезлонг: лёжа смотреть удобнее</li><li>бинокль, подойдёт любой театральный или 7×50</li><li>термос</li></ul></div>
+  <div><h3>Не нужно</h3><ul><li>телескоп</li><li>знание физики</li><li>дача за сто километров от города</li></ul></div></div>
+</section>
+
+<section id="s11" class="cal" data-t="03:20">
+  <img src="img/eclipse.jpg" alt="Луна во время затмения" loading="lazy">
+  <div><h2>На что выйти посмотреть в&nbsp;2027&nbsp;году</h2>
+  <dl><dt>3–4 января</dt><dd><b>Квадрантиды.</b> Метеоры при почти новой Луне: ночь будет тёмной.</dd>
+  <dt>февраль</dt><dd><b>Юпитер и Марс</b> ярче всего за год. Оба видны всю ночь.</dd>
+  <dt>2 августа</dt><dd><b>Частное затмение Солнца.</b> В Сочи Луна закроет почти половину диаметра, в Москве меньше пятой части. Смотреть только через фильтр.</dd>
+  <dt>12–13 августа</dt><dd><b>Персеиды.</b> В Москве Луна зайдёт около полуночи, дальше небо станет тёмным.</dd>
+  <dt>18 октября</dt><dd><b>Сатурн</b> ближе всего к Земле.</dd>
+  <dt>13–14 декабря</dt><dd><b>Геминиды.</b> Помешает полная Луна, но самые яркие метеоры пробьются.</dd></dl></div>
+</section>
+
+<section id="s12" class="diary" data-t="04:10">
+  <div class="side"><h2>Дневник, который останется у&nbsp;вас</h2><p>После каждого вечера одна страница: что нашли, что не получилось, рисунок по памяти. Дневник можно распечатать или вести в телефоне.</p><p>На тарифе с проверкой преподаватель отвечает на каждую страницу.</p></div>
+  <div class="sheet"><svg id="sketch" viewBox="0 0 520 660" role="img" aria-label="Пример страницы дневника с рисунком Ориона"></svg></div>
+</section>
+
+<section id="s13" class="price" data-t="05:00">
+  <h2>Сколько стоит</h2>
+  <div class="plans">
+   <article><h3>Сам</h3><p class="sum">2 900 ₽</p><p>Шесть уроков, карты неба и дневник. Доступ навсегда, начать можно в любой ясный вечер.</p><a class="ln" href="#s15">Выбрать</a></article>
+   <article class="main"><h3>С проверкой</h3><p class="sum">5 900 ₽</p><p>То же и ответ преподавателя на каждую страницу дневника. Два созвона, чтобы разобрать, что не нашлось.</p><a class="btn" href="#s15">Выбрать</a></article>
+   <article><h3>Вдвоём</h3><p class="sum">4 400 ₽</p><p>Два доступа и задания на двоих. Хорошо идёт с ребёнком от восьми лет.</p><a class="ln" href="#s15">Выбрать</a></article></div>
+  <p class="note">Не понравилось после первого вечера: вернём деньги в течение 14 дней.</p>
+</section>
+
+<section id="s14" class="faq" data-t="06:10">
+  <h2>Вопросы</h2>
+  <div><details open><summary>Я живу в большом городе. Что-нибудь увижу?</summary><p>Да. Первые пять вечеров рассчитаны на двор с фонарями: Ковш, Полярная, Орион, Луна и планеты видны и из центра. Для шестого лучше выехать за город.</p></details>
+  <details><summary>А если неделю облачно?</summary><p>Уроки не сгорают. Откройте следующий, когда небо расчистится.</p></details>
+  <details><summary>Подойдёт ли для ребёнка?</summary><p>С восьми лет вместе со взрослым. Уроки короткие, а искать звёзды дети обычно начинают быстрее родителей.</p></details>
+  <details><summary>Можно ли начать летом?</summary><p>Можно. Программа подстраивается под дату: летом вместо Ориона будет треугольник из Веги, Денеба и Альтаира.</p></details>
+  <details><summary>Нужно ли что-то устанавливать?</summary><p>Нет. Уроки открываются по ссылке, голос для улицы можно скачать заранее.</p></details></div>
+</section>
+
+<section id="s15" class="join" data-t="07:30">
+  <img src="img/dawn.jpg" alt="Рассвет над полем" loading="lazy">
+  <form id="form"><h2>Светает. Первый урок сегодня&nbsp;вечером</h2>
+   <fieldset><legend>Когда выйдете в первый раз</legend><div id="days" class="days"></div></fieldset>
+   <div class="fl"><label>Имя<input name="n" autocomplete="off" required></label><label>Почта<input name="m" type="email" autocomplete="off" required></label></div>
+   <p class="act"><button class="btn">Записаться</button></p><p id="done" role="status"></p></form>
+  <footer>Образец лендинга. Курс, цены и условия вымышлены, карта неба и фазы Луны считаются по настоящим данным. Снимки: NASA (Bill Ingalls, Glenn Benson, Joel Kowsky, GSFC, JPL-Caltech, Hubble Heritage). Каталог звёзд: d3-celestial, BSD-3.</footer>
+</section>
+</main>
+<div id="redlay" aria-hidden="true"></div>
+<script src="sky.js"></script><script src="app.js"></script>
+</body></html>
